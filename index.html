@@ -8,327 +8,364 @@
     <script src="script.js" defer></script>
 </head>
 <body class="page">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="sidebar__header">
-            <div class="sidebar__user">
-                <img src="assets/images/licenziar.png" alt="Дима Билан" class="sidebar__user-avatar">
-                <div class="sidebar__user-info">
-                    <span class="sidebar__user-role">Лицензиар</span>
-                    <span class="sidebar__user-name">Дима Билан</span>
-                </div>
-                <button class="sidebar__dropdown-btn">
-                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
-                        <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2"/>
-                    </svg>
-                </button>
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="sidebar__header">
+        <div class="sidebar__user">
+            <img src="assets/images/licenziar.png" alt="Дима Билан" class="sidebar__user-avatar">
+            <div class="sidebar__user-info">
+                <span class="sidebar__user-role">Лицензиар</span>
+                <span class="sidebar__user-name">Дима Билан</span>
             </div>
+            <button class="sidebar__dropdown-btn">
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
         </div>
+    </div>
 
-        <nav class="sidebar__nav">
-            <ul class="menu">
-                <li class="menu__item">
-                    <a href="#" class="menu__link">
-                        <img src="assets/icons/icon home.svg" alt="" class="menu__icon">
-                        <span class="menu__text">Главная</span>
-                    </a>
-                </li>
-                <li class="menu__item">
-                    <a href="#" class="menu__link">
+    <nav class="sidebar__nav">
+        <ul class="menu">
+            <li class="menu__item">
+                <a href="#" class="menu__link">
+                    <div class="menu__icon-wrapper">
+                        <img src="assets/icons/main%20page.png" alt="" class="menu__icon">
+                    </div>
+                    <span class="menu__text">Главная</span>
+                    <div class="menu-link__arrow-wrapper">
+                        <img src="assets/icons/arrow%20right.png" alt="" class="menu-link__arrow">
+                    </div>
+                </a>
+            </li>
+            <li class="menu__item">
+                <a href="#" class="menu__link">
+                    <div class="menu__icon-wrapper">
                         <img src="assets/icons/wallet.png" alt="" class="menu__icon">
-                        <span class="menu__text">Отчет по роялти</span>
-                    </a>
-                </li>
-                <li class="menu__item">
-                    <a href="#" class="menu__link">
+                    </div>
+                    <span class="menu__text">Отчет по роялти</span>
+                    <div class="menu-link__arrow-wrapper">
+                        <img src="assets/icons/arrow%20right.png" alt="" class="menu-link__arrow">
+                    </div>
+                </a>
+            </li>
+            <li class="menu__item">
+                <a href="#" class="menu__link">
+
+                    <div class="menu__icon-wrapper">
                         <img src="assets/icons/account.png" alt="" class="menu__icon">
-                        <span class="menu__text">Личные данные</span>
-                    </a>
-                </li>
-                <li class="menu__item menu__item--active">
-                    <a href="#" class="menu__link">
+                    </div>
+                    <span class="menu__text">Личные данные</span>
+                    <div class="menu-link__arrow-wrapper">
+                        <img src="assets/icons/arrow%20right.png" alt="" class="menu-link__arrow">
+                    </div>
+                </a>
+            </li>
+            <li class="menu__item menu__item">
+                <a href="#" class="menu__link">
+                    <div class="menu__icon-wrapper">
                         <img src="assets/icons/satr.png" alt="" class="menu__icon">
-                        <span class="menu__text">Мои артисты</span>
-                    </a>
-                </li>
-                <li class="menu__item">
-                    <a href="#" class="menu__link">
+                    </div>
+                    <span class="menu__text">Мои артисты</span>
+                    <div class="menu-link__arrow-wrapper">
+                        <img src="assets/icons/arrow%20right.png" alt="" class="menu-link__arrow">
+                    </div>
+                </a>
+            </li>
+            <li class="menu__item">
+                <a href="#" class="menu__link">
+                    <div class="menu__icon-wrapper">
                         <img src="assets/icons/catalog.png" alt="" class="menu__icon">
-                        <span class="menu__text">Мой каталог</span>
-                    </a>
-                </li>
-                <li class="menu__item">
-                    <a href="#" class="menu__link">
+                    </div>
+                    <span class="menu__text">Мой каталог</span>
+                    <div class="menu-link__arrow-wrapper">
+                        <img src="assets/icons/arrow%20right.png" alt="" class="menu-link__arrow">
+                    </div>
+                </a>
+            </li>
+            <li class="menu__item">
+                <a href="#" class="menu__link">
+                    <div class="menu__icon-wrapper">
                         <img src="assets/icons/alboms.png" alt="" class="menu__icon">
-                        <span class="menu__text">Мои альбомы</span>
-                    </a>
-                </li>
-                <li class="menu__item">
-                    <a href="#" class="menu__link">
+                    </div>
+                    <span class="menu__text">Мои альбомы</span>
+                    <div class="menu-link__arrow-wrapper">
+                        <img src="assets/icons/arrow%20right.png" alt="" class="menu-link__arrow">
+                    </div>
+                </a>
+            </li>
+            <li class="menu__item">
+                <a href="#" class="menu__link">
+                    <div class="menu__icon-wrapper">
                         <img src="assets/icons/statistics.png" alt="" class="menu__icon">
-                        <span class="menu__text">Статистика</span>
-                    </a>
-                </li>
-                <li class="menu__item">
-                    <a href="#" class="menu__link">
+                    </div>
+                    <span class="menu__text">Статистика</span>
+                    <div class="menu-link__arrow-wrapper">
+                        <img src="assets/icons/arrow%20right.png" alt="" class="menu-link__arrow">
+                    </div>
+                </a>
+            </li>
+            <li class="menu__item">
+                <a href="#" class="menu__link">
+                    <div class="menu__icon-wrapper">
                         <img src="assets/icons/settings.png" alt="" class="menu__icon">
-                        <span class="menu__text">Инструменты</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+                    </div>
+                    <span class="menu__text">Инструменты</span>
+                    <div class="menu-link__arrow-wrapper">
+                        <img src="assets/icons/arrow%20right.png" alt="" class="menu-link__arrow">
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </nav>
 
-        <div class="sidebar__footer">
-            <p class="sidebar__copyright">© Headliner Music</p>
-        </div>
-    </aside>
+    <div class="sidebar__footer">
+        <p class="sidebar__copyright">© Headliner Music</p>
+    </div>
+</aside>
 
-    <!-- Main Content -->
-    <main class="main">
-        <!-- Header -->
-        <header class="header">
-            <button class="header__burger" aria-label="Открыть меню">
-                <img src="assets/icons/burger lines.png" alt="">
+<!-- Main Content -->
+<main class="main">
+    <!-- Header -->
+    <header class="header">
+        <button class="header__burger" aria-label="Открыть меню">
+            <img src="assets/icons/burger lines.png" alt="">
+        </button>
+
+        <div class="header__actions">
+            <button class="header__icon-btn" aria-label="Уведомления">
+                <img src="assets/icons/ring.png" alt="">
             </button>
-            
-            <div class="header__actions">
-                <button class="header__icon-btn" aria-label="Уведомления">
-                    <img src="assets/icons/ring.png" alt="">
-                </button>
-                <button class="header__icon-btn" aria-label="Сообщения">
-                    <img src="assets/icons/message.png" alt="">
-                </button>
+            <button class="header__icon-btn" aria-label="Сообщения">
+                <img src="assets/icons/message.png" alt="">
+            </button>
+        </div>
+
+        <button class="header__add-release">
+            <img src="assets/icons/add release.png" alt="" class="header__add-release-icon">
+            <span>ДОБАВИТЬ РЕЛИЗ</span>
+        </button>
+
+        <button class="header__guide">
+            <img src="assets/icons/book.png" alt="" class="header__guide-icon">
+            <span>ГАЙД</span>
+        </button>
+    </header>
+
+    <!-- Content Grid -->
+    <div class="content">
+        <!-- Catalog Section -->
+        <section class="catalog">
+            <div class="catalog__header">
+                <h2 class="catalog__title">Мой каталог</h2>
+                <span class="catalog__count">Всего 12</span>
             </div>
 
-            <button class="header__add-release">
-                <img src="assets/icons/add release.png" alt="" class="header__add-release-icon">
-                <span>ДОБАВИТЬ РЕЛИЗ</span>
-            </button>
+            <div class="catalog__list">
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="Любовь река" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">Любовь река</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
 
-            <button class="header__guide">
-                <img src="assets/icons/book.png" alt="" class="header__guide-icon">
-                <span>ГАЙД</span>
-            </button>
-        </header>
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="На берегу неба" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">На берегу неба</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
 
-        <!-- Content Grid -->
-        <div class="content">
-            <!-- Catalog Section -->
-            <section class="catalog">
-                <div class="catalog__header">
-                    <h2 class="catalog__title">Мой каталог</h2>
-                    <span class="catalog__count">Всего 12</span>
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="На белых простынях" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">На белых простынях</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
+
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="Где ты" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">Где ты</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
+
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="На белых крыльях января" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">На белых крыльях января</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
+
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="Держи" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">Держи</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
+
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="Это была любовь" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">Это была любовь</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
+
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="Перезагрузка" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">Перезагрузка</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
+
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="Синий иней" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">Синий иней</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
+
+                <article class="track-card">
+                    <img src="assets/icons/catalog.png" alt="Химия" class="track-card__image">
+                    <div class="track-card__info">
+                        <h3 class="track-card__title">Химия</h3>
+                    </div>
+                    <button class="track-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
+                    </button>
+                </article>
+            </div>
+
+            <button class="catalog__more">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="11" width="18" height="2" fill="currentColor"/>
+                    <rect x="11" y="3" width="2" height="18" fill="currentColor"/>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Latest Release Section -->
+        <section class="release">
+            <div class="release__header">
+                <h2 class="release__title">Последний релиз</h2>
+                <span class="release__date">12 / 09 / 2025</span>
+            </div>
+
+            <div class="release__card">
+                <div class="release__cover">
+                    <img src="assets/images/release_cover.png" alt="Это Была любовь" class="release__image">
                 </div>
 
-                <div class="catalog__list">
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="Любовь река" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">Любовь река</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
+                <h3 class="release__track-title">Это Была любовь</h3>
+                <span class="release__artist-name">Дима Билан</span>
 
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="На берегу неба" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">На берегу неба</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="На белых простынях" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">На белых простынях</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="Где ты" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">Где ты</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="На белых крыльях января" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">На белых крыльях января</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="Держи" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">Держи</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="Это была любовь" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">Это была любовь</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="Перезагрузка" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">Перезагрузка</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="Синий иней" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">Синий иней</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="track-card">
-                        <img src="assets/icons/catalog.png" alt="Химия" class="track-card__image">
-                        <div class="track-card__info">
-                            <h3 class="track-card__title">Химия</h3>
-                        </div>
-                        <button class="track-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
+                <div class="release__artist-info">
+                    <img src="assets/images/licenziar.png" alt="Дима Билан" class="release__artist-avatar">
                 </div>
 
-                <button class="catalog__more">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <rect x="3" y="11" width="18" height="2" fill="currentColor"/>
-                        <rect x="11" y="3" width="2" height="18" fill="currentColor"/>
+                <div class="release__player">
+                    <span class="release__time">0:37</span>
+                    <span class="release__separator">|</span>
+                    <span class="release__duration">1:20</span>
+                </div>
+
+                <button class="release__play" aria-label="Пауза">
+                    <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+                        <rect width="8" height="28" fill="currentColor"/>
+                        <rect x="16" width="8" height="28" fill="currentColor"/>
                     </svg>
                 </button>
-            </section>
 
-            <!-- Latest Release Section -->
-            <section class="release">
-                <div class="release__header">
-                    <h2 class="release__title">Последний релиз</h2>
-                    <span class="release__date">12 / 09 / 2025</span>
-                </div>
-
-                <div class="release__card">
-                    <div class="release__cover">
-                        <img src="assets/images/licenziar.png" alt="Это Была любовь" class="release__image">
-                        <div class="release__info">
-                            <span class="release__artist">ДИМА БИЛАН</span>
-                            <span class="release__badge">Доступен</span>
-                        </div>
-                    </div>
-
-                    <h3 class="release__track-title">Это Была любовь</h3>
-                    
-                    <div class="release__artist-info">
-                        <img src="assets/images/licenziar.png" alt="Дима Билан" class="release__artist-avatar">
-                        <span class="release__artist-name">Дима Билан</span>
-                    </div>
-
-                    <div class="release__player">
-                        <span class="release__time">0:37</span>
-                        <span class="release__separator">|</span>
-                        <span class="release__duration">1:20</span>
-                    </div>
-
-                    <button class="release__play" aria-label="Пауза">
-                        <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
-                            <rect width="8" height="28" fill="currentColor"/>
-                            <rect x="16" width="8" height="28" fill="currentColor"/>
+                <div class="release__footer">
+                    <span class="release__label">UPC</span>
+                    <button class="release__share" aria-label="Поделиться">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="15" cy="5" r="3" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="5" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="15" cy="15" r="3" stroke="currentColor" stroke-width="2"/>
+                            <line x1="7.5" y1="9" x2="12.5" y2="6" stroke="currentColor" stroke-width="2"/>
+                            <line x1="7.5" y1="11" x2="12.5" y2="14" stroke="currentColor" stroke-width="2"/>
                         </svg>
                     </button>
+                </div>
+            </div>
+        </section>
 
-                    <div class="release__footer">
-                        <span class="release__label">UPC</span>
-                        <button class="release__share" aria-label="Поделиться">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                                <circle cx="15" cy="5" r="3" stroke="currentColor" stroke-width="2"/>
-                                <circle cx="5" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
-                                <circle cx="15" cy="15" r="3" stroke="currentColor" stroke-width="2"/>
-                                <line x1="7.5" y1="9" x2="12.5" y2="6" stroke="currentColor" stroke-width="2"/>
-                                <line x1="7.5" y1="11" x2="12.5" y2="14" stroke="currentColor" stroke-width="2"/>
-                            </svg>
-                        </button>
+        <!-- Artists Section -->
+        <section class="artists">
+            <div class="artists__header">
+                <h2 class="artists__title">Мои артисты</h2>
+                <span class="artists__count">Всего 2</span>
+            </div>
+
+            <div class="artists__list">
+                <article class="artist-card">
+                    <img src="assets/images/licenziar.png" alt="Дима Билан" class="artist-card__image">
+                    <div class="artist-card__info">
+                        <h3 class="artist-card__name">Дима Билан</h3>
+                        <p class="artist-card__tracks">Выпущенные треки: 45</p>
+                        <p class="artist-card__royalty">Ставка договора: 70/30</p>
                     </div>
-                </div>
-            </section>
-
-            <!-- Artists Section -->
-            <section class="artists">
-                <div class="artists__header">
-                    <h2 class="artists__title">Мои артисты</h2>
-                    <span class="artists__count">Всего 2</span>
-                </div>
-
-                <div class="artists__list">
-                    <article class="artist-card">
-                        <img src="assets/images/licenziar.png" alt="Дима Билан" class="artist-card__image">
-                        <div class="artist-card__info">
-                            <h3 class="artist-card__name">Дима Билан</h3>
-                            <p class="artist-card__tracks">Выпущенные треки: 45</p>
-                            <p class="artist-card__royalty">Ставка договора: 70/30</p>
-                        </div>
-                        <button class="artist-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-
-                    <article class="artist-card">
-                        <img src="assets/images/licenziar.png" alt="Тимати" class="artist-card__image">
-                        <div class="artist-card__info">
-                            <h3 class="artist-card__name">Тимати</h3>
-                            <p class="artist-card__tracks">Выпущенные треки: 10</p>
-                            <p class="artist-card__royalty">Ставка договора: 70/30</p>
-                        </div>
-                        <button class="artist-card__arrow">
-                            <img src="assets/icons/arrow right.png" alt="">
-                        </button>
-                    </article>
-                </div>
-
-                <div class="artists__actions">
-                    <button class="artists__view-all">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <rect x="3" y="6" width="18" height="2" fill="currentColor"/>
-                            <rect x="3" y="11" width="18" height="2" fill="currentColor"/>
-                            <rect x="3" y="16" width="18" height="2" fill="currentColor"/>
-                        </svg>
+                    <button class="artist-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
                     </button>
-                    <button class="artists__add">
-                        + ДОБАВИТЬ
+                </article>
+
+                <article class="artist-card">
+                    <img src="assets/images/licenziar.png" alt="Тимати" class="artist-card__image">
+                    <div class="artist-card__info">
+                        <h3 class="artist-card__name">Тимати</h3>
+                        <p class="artist-card__tracks">Выпущенные треки: 10</p>
+                        <p class="artist-card__royalty">Ставка договора: 70/30</p>
+                    </div>
+                    <button class="artist-card__arrow">
+                        <img src="assets/icons/arrow right.png" alt="">
                     </button>
-                </div>
-            </section>
-        </div>
-    </main>
+                </article>
+            </div>
+
+            <div class="artists__actions">
+                <button class="artists__view-all">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="6" width="18" height="2" fill="currentColor"/>
+                        <rect x="3" y="11" width="18" height="2" fill="currentColor"/>
+                        <rect x="3" y="16" width="18" height="2" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button class="artists__add">
+                    + ДОБАВИТЬ
+                </button>
+            </div>
+        </section>
+    </div>
+</main>
 </body>
 </html>
 
