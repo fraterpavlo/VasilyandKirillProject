@@ -69,7 +69,6 @@ img {
 
 .sidebar__header {
     padding: 24px 16px;
-    border-bottom: 1px solid #dcdcdc;
 }
 
 .sidebar__user {
@@ -190,7 +189,22 @@ img {
 
 .sidebar__footer {
     padding: 16px;
-    border-top: 1px solid #dcdcdc;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar__footer-logo-wrapper {
+    padding: 6px 60px;
+    display: flex;
+    justify-content: center;
+    background-color: #ebeaec;
+    border-radius: 50px;
+}
+
+.sidebar__footer-logo {
+    width: 60px;
+    height: 43px;
 }
 
 .sidebar__copyright {
@@ -214,15 +228,7 @@ img {
    Header
    =================================== */
 .header {
-    background: #f5f5f5;
     padding: 16px 32px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    border-bottom: 1px solid #dcdcdc;
-    position: sticky;
-    top: 0;
-    z-index: 50;
 }
 
 .header__burger {
@@ -238,19 +244,20 @@ img {
 .header__actions {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-right: auto;
+    justify-content: space-between;
+    gap: 100px;
 }
 
 .header__icon-btn {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     background: #fff;
     transition: all 0.2s;
+    position: relative;
 }
 
 .header__icon-btn:hover {
@@ -262,51 +269,76 @@ img {
     height: 20px;
 }
 
+.header__left-btns-wrapper {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 110px;
+}
+
+.header__right-btns-wrapper {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    /*max-width: ;*/
+}
+
 .header__add-release {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 20px;
+    padding: 4px 30px 4px 4px;
     background: #fff;
     border-radius: 24px;
-    font-weight: 600;
-    font-size: 12px;
+    font-weight: 700;
+    font-size: 16px;
     letter-spacing: 0.5px;
-    transition: all 0.2s;
+    transition: all 0.3s;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .header__add-release:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    transform: translateY(-1px);
+    background-color: #52a454;
+}
+
+.header__add-release-icon-wrapper {
+    border-radius: 50%;
+    padding: 10px;
+    background-color: #52a454;
 }
 
 .header__add-release-icon {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
 }
 
 .header__guide {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 20px;
+    padding: 4px 30px 4px 4px;
     background: #fff;
     border-radius: 24px;
-    font-weight: 600;
-    font-size: 12px;
+    font-weight: 700;
+    font-size: 16px;
     letter-spacing: 0.5px;
     transition: all 0.2s;
 }
 
 .header__guide:hover {
-    background: #333;
+    background: #e8e8e8;
     transform: translateY(-1px);
 }
 
+.header__guide-icon-wrapper {
+    border-radius: 50%;
+    padding: 10px;
+    background-color: #e8e8e8;
+}
+
 .header__guide-icon {
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
 }
 
 /* ===================================
@@ -315,52 +347,47 @@ img {
 .content {
     padding: 32px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1.3fr;
     gap: 24px;
-    flex: 1;
 }
 
 /* ===================================
    Catalog Section
    =================================== */
 .catalog {
-    background: #f5f5f5;
+    background: #fff;
     border-radius: 16px;
-    padding: 24px;
     display: flex;
     flex-direction: column;
-    max-height: 90vh;
     overflow: hidden;
 }
 
 .catalog__header {
+    padding: 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
 }
 
 .catalog__title {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 400;
     color: #1a1a1a;
 }
 
 .catalog__count {
     font-size: 12px;
-    color: #999;
-    background: #fff;
+    color: #65696e;
+    background-color: #dee4eb;
     padding: 4px 12px;
     border-radius: 12px;
 }
 
 .catalog__list {
     flex: 1;
-    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 16px;
 }
 
 .catalog__list::-webkit-scrollbar {
@@ -384,15 +411,19 @@ img {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px;
+    padding: 10px 24px ;
     background: #fff;
-    border-radius: 12px;
     transition: all 0.2s;
+}
+.track-card:not(:last-child) {
+    border-bottom: 1px solid #e8e8e8;
 }
 
 .track-card:hover {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     transform: translateY(-1px);
+    cursor: pointer;
+    background: #f5f5f5;
 }
 
 .track-card__image {
@@ -427,26 +458,30 @@ img {
 }
 
 .track-card__arrow img {
-    width: 12px;
-    height: 12px;
+    width: 8px;
+    height: 16px;
 }
 
 .catalog__more {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #fff;
+    width: 60px;
+    height: 30px;
+    border-radius: 50px;
+    background: #e8e8e8;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto;
+    margin: 20px auto;
     transition: all 0.2s;
     color: #1a1a1a;
 }
 
 .catalog__more:hover {
-    background: #1a1a1a;
-    color: #fff;
+    background: #fff;
+}
+
+.catalog__more-btn {
+    width: 16px;
+    height: 12px;
 }
 
 /* ===================================
@@ -464,19 +499,18 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
 }
 
 .release__title {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 400;
     color: #1a1a1a;
 }
 
 .release__date {
     font-size: 12px;
-    color: #999;
-    background: #fff;
+    color: #65696e;
+    background-color: #dee4eb;
     padding: 4px 12px;
     border-radius: 12px;
 }
@@ -487,6 +521,8 @@ img {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-between;
+    height: 100%;
 }
 
 .release__cover {
@@ -494,7 +530,11 @@ img {
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
-    margin-bottom: 20px;
+}
+
+.release__player {
+    display: flex;
+    flex-direction: column;
 }
 
 .release__image {
@@ -532,10 +572,11 @@ img {
 }
 
 .release__track-title {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 24px;
+    /*font-weight: 700;*/
     color: #1a1a1a;
     text-align: center;
+    margin-bottom: 5px;
 }
 
 .release__artist-info {
@@ -553,8 +594,9 @@ img {
 }
 
 .release__artist-name {
-    font-size: 14px;
-    font-weight: 500;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 700;
     color: #1a1a1a;
 }
 
@@ -565,6 +607,48 @@ img {
     font-size: 14px;
     color: #666;
     margin-bottom: 20px;
+}
+
+.player-timeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.player-current-time {
+    color: #8F9091;
+}
+
+.player-timeline span {
+    font-size: 18px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 15px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.control-btn:hover {
+    transform: scale(1.1);
+}
+
+.control-btn img {
+    height: 20px;
+}
+
+.play-btn {
+    width: 60px;
+    height: 60px;
 }
 
 .release__time {
@@ -584,11 +668,10 @@ img {
     width: 64px;
     height: 64px;
     border-radius: 50%;
-    background: #f5f5f5;
+    background: #d3d2d8;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 24px;
     transition: all 0.2s;
     color: #1a1a1a;
 }
@@ -600,12 +683,11 @@ img {
 }
 
 .release__footer {
+    padding: 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding-top: 20px;
-    border-top: 1px solid #f5f5f5;
 }
 
 .release__label {
@@ -628,20 +710,31 @@ img {
     color: #1a1a1a;
 }
 
+.release__share-icon {
+    width: 14px;
+    height: 14px;
+}
+
 .release__share:hover {
-    background: #1a1a1a;
-    color: #fff;
+    background: #fff;
+}
+
+.third-column-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
 /* ===================================
    Artists Section
    =================================== */
 .artists {
-    background: #f5f5f5;
+    background: #fff;
     border-radius: 16px;
     padding: 24px;
     display: flex;
     flex-direction: column;
+    flex-basis: 60%;
 }
 
 .artists__header {
@@ -652,17 +745,24 @@ img {
 }
 
 .artists__title {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 400;
     color: #1a1a1a;
 }
 
 .artists__count {
     font-size: 12px;
-    color: #999;
-    background: #fff;
+    color: #65696e;
+    background-color: #dee4eb;
     padding: 4px 12px;
     border-radius: 12px;
+}
+
+.artists-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .artists__list {
@@ -676,10 +776,9 @@ img {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 16px;
-    background: #fff;
-    border-radius: 12px;
+    background: #e8e8e8;
     transition: all 0.2s;
+    border-radius: 10px;
 }
 
 .artist-card:hover {
@@ -688,9 +787,8 @@ img {
 }
 
 .artist-card__image {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
+    width: 110px;
+    height: 110px;
     object-fit: cover;
 }
 
@@ -700,20 +798,20 @@ img {
 
 .artist-card__name {
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     color: #1a1a1a;
     margin-bottom: 4px;
 }
 
 .artist-card__tracks {
     font-size: 12px;
-    color: #666;
+    color: #000;
     margin-bottom: 2px;
 }
 
 .artist-card__royalty {
     font-size: 12px;
-    color: #666;
+    color: #000;
 }
 
 .artist-card__arrow {
@@ -726,27 +824,35 @@ img {
     transition: background 0.2s;
 }
 
-.artist-card__arrow:hover {
-    background: #f5f5f5;
-}
-
 .artist-card__arrow img {
-    width: 12px;
-    height: 12px;
+    width: 8px;
+    height: 16px;
 }
 
 .artists__actions {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 12px;
+    position: relative;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    background-color: #FF3B30;
+    border-radius: 50%;
+    border: 2px solid #f0f0f0;
 }
 
 .artists__view-all {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #fff;
+    width: 60px;
+    height: 30px;
+    border-radius: 50px;
+    background: #e8e8e8;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -755,15 +861,17 @@ img {
 }
 
 .artists__view-all:hover {
-    background: #1a1a1a;
-    color: #fff;
+    background: #fff;
 }
 
 .artists__add {
-    flex: 1;
-    padding: 14px 24px;
-    background: #1a1a1a;
-    color: #fff;
+    position: absolute;
+    right: 3px;
+    display: flex;
+    gap: 4px;
+    padding: 8px;
+    background: #e8e8e8;
+    color: #565158;
     border-radius: 24px;
     font-weight: 600;
     font-size: 12px;
@@ -771,9 +879,23 @@ img {
     transition: all 0.2s;
 }
 
+.artists__add-btn {
+    width: 14px;
+    height: 14px;
+}
+
 .artists__add:hover {
-    background: #333;
+    background: #fff;
     transform: translateY(-1px);
+}
+
+.empty-section {
+    flex-basis: 40%;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
 }
 
 /* ===================================
@@ -851,7 +973,6 @@ img {
         justify-content: center;
     }
 
-    .catalog,
     .release,
     .artists {
         padding: 16px;
