@@ -862,7 +862,6 @@ img {
     align-items: center;
     justify-content: center;
     transition: all 0.1s;
-    margin: 8px auto;
     color: #1a1a1a;
 }
 .artists__view-all img {
