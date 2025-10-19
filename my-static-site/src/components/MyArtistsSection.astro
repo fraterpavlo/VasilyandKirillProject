@@ -46,24 +46,28 @@ const { totalCount = 2 } = Astro.props;
 ---
 
 <section class="my-artists-section">
-    <div class="my-artists-section__header">
-        <div class="my-artists-section__title-wrapper">
-            <h2 class="my-artists-section__title">Мои артисты</h2>
-            <span class="my-artists-section__count">Всего {totalCount}</span>
-        </div>
-        <div class="my-artists-section__dropdown-wrapper">
-            <div class="my-artists-section__dropdown">
-                <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
-                    <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" />
-                </svg>
+    <div class="my-artists-section__header header">
+        <div class="header__left-part">
+            <div class="my-artists-section__title-wrapper">
+                <h2 class="my-artists-section__title">Мои артисты</h2>
+                <span class="my-artists-section__count">Всего {totalCount}</span>
+            </div>
+            <div class="my-artists-section__dropdown-wrapper">
+                <div class="my-artists-section__dropdown">
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                        <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
             </div>
         </div>
-        <button class="my-artists-section__add-btn">
-            <div class="my-artists-section__add-btn-icon-wrapper">
-                <img src="/assets/icons/plus.png" alt="" class="my-artists-section__add-btn-icon">
-            </div>
-            <span>ДОБАВИТЬ АРТИСТА</span>
-        </button>
+        <div class="header__right-part">
+            <button class="my-artists-section__add-btn">
+                <div class="my-artists-section__add-btn-icon-wrapper">
+                    <img src="/assets/icons/plus.png" alt="" class="my-artists-section__add-btn-icon">
+                </div>
+                <span>ДОБАВИТЬ АРТИСТА</span>
+            </button>
+        </div>
     </div>
 
     <div class="my-artists-section__content">
@@ -98,11 +102,28 @@ const { totalCount = 2 } = Astro.props;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
     border-bottom: 1px solid #e8e8e8;
+
+
+    & .header__left-part,
+    & .header__right-part {
+        flex-grow: 1;
+        flex-basis: 50%;
+        display: flex;
+    }
+
+    & .header__left-part {
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    & .header__right-part {
+        justify-content: flex-end;
+    }
 }
 
 .my-artists-section__title-wrapper {
+    flex-shrink: 0;
     display: flex;
     gap: 12px;
     align-items: center;
@@ -124,19 +145,18 @@ const { totalCount = 2 } = Astro.props;
 }
 
 .my-artists-section__dropdown-wrapper {
-    width: auto;
-    flex-grow: 1;
     display: flex;
     justify-content: flex-start;
+    width: 100%;
 }
 
 .my-artists-section__dropdown {
-    margin-left: 100px;
+    /*min-width: 300px;*/
+    width: 100%;
     padding: 10px;
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    width: 40%;
     height: 38px;
     border: 1px solid rgba(168, 168, 168, 0.5);
     border-radius: 30px;
