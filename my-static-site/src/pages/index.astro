@@ -13,7 +13,7 @@ import Artists from '../components/Artists.astro';
         <Header hasNotification={true} />
         <div class="content">
             <Catalog totalCount={12} />
-            <Release 
+            <Release
                 coverImage="/assets/images/release_cover.png"
                 trackTitle="Это Была любовь"
                 artistName="Дима Билан"
@@ -32,6 +32,7 @@ import Artists from '../components/Artists.astro';
 
 <style lang="scss">
 .third-column-wrapper {
+    flex-basis: 40%;
     display: flex;
     flex-direction: column;
     gap: 20px;
