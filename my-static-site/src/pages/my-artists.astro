@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Header from '../components/Header.astro';
+import MyArtistsSection from '../components/MyArtistsSection.astro';
+---
+
+<BaseLayout title="Мои артисты - Headliner Music">
+    <Sidebar />
+    <main class="main">
+        <Header hasNotification={true} />
+        <div class="content artists-page">
+            <MyArtistsSection totalCount={2} />
+        </div>
+    </main>
+</BaseLayout>
+
+<style lang="scss">
+.artists-page {
+    grid-template-columns: 1fr;
+    height: 100%;
+
+    @media (max-width: 1200px) {
+        grid-template-columns: 1fr;
+        height: 100%;
+    }
+}
+</style>
+

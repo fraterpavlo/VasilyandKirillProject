@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Header from '../components/Header.astro';
+import Catalog from '../components/Catalog.astro';
+import Release from '../components/Release.astro';
+import Artists from '../components/Artists.astro';
+---
+
+<BaseLayout title="Главная - Headliner Music">
+    <Sidebar />
+    <main class="main">
+        <Header hasNotification={true} />
+        <div class="content">
+            <Catalog totalCount={12} />
+            <Release 
+                coverImage="/assets/images/release_cover.png"
+                trackTitle="Это Была любовь"
+                artistName="Дима Билан"
+                artistAvatar="/assets/images/licenziar.png"
+                date="12 / 09 / 2025"
+                currentTime="0:37"
+                duration="1:20"
+            />
+            <div class="third-column-wrapper">
+                <Artists totalCount={2} />
+                <section class="empty-section"></section>
+            </div>
+        </div>
+    </main>
+</BaseLayout>
+
+<style lang="scss">
+.third-column-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.empty-section {
+    flex-basis: 40%;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+}
+</style>

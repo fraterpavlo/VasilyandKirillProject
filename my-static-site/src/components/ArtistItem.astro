@@ -1,0 +1,228 @@
+---
+interface Props {
+  image: string;
+  name: string;
+  licensor: string;
+  contractNumber: string;
+  endDate: string;
+  term: string;
+  rate: string;
+  preorderTracks: number;
+  releasedTracks: number;
+}
+
+const {
+  image,
+  name,
+  licensor,
+  contractNumber,
+  endDate,
+  term,
+  rate,
+  preorderTracks,
+  releasedTracks
+} = Astro.props;
+---
+
+<article class="artist-item">
+    <div class="artist-item__left">
+        <img src={image} alt={name} class="artist-item__image">
+        <div class="artist-item__info">
+            <h3 class="artist-item__name">{name}</h3>
+        </div>
+        <button class="artist-item__arrow">
+            <img src="/assets/icons/arrow right.png" alt="">
+        </button>
+    </div>
+    <div class="artist-item__right">
+        <div class="artist-item__row">
+            <span class="artist-item__label">Лицензиар:</span>
+            <span class="artist-item__value">{licensor}</span>
+        </div>
+        <div class="artist-item__row artist-item__row--alt">
+            <span class="artist-item__label">Номер договора:</span>
+            <span class="artist-item__value">{contractNumber}</span>
+        </div>
+        <div class="artist-item__row">
+            <span class="artist-item__label">Дата окончания договора:</span>
+            <span class="artist-item__value">{endDate}</span>
+        </div>
+        <div class="artist-item__row artist-item__row--alt">
+            <span class="artist-item__label">Срок договора:</span>
+            <span class="artist-item__value">{term}</span>
+        </div>
+        <div class="artist-item__row">
+            <span class="artist-item__label">Ставка лицензионного договора:</span>
+            <span class="artist-item__value">{rate}</span>
+        </div>
+        <div class="artist-item__row artist-item__row--alt">
+            <span class="artist-item__label">Предзаказ треков:</span>
+            <span class="artist-item__value">{preorderTracks}</span>
+        </div>
+        <div class="artist-item__row">
+            <span class="artist-item__label">Выпущенные треки:</span>
+            <span class="artist-item__value">{releasedTracks}</span>
+        </div>
+    </div>
+</article>
+
+<style lang="scss">
+.artist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 5px;
+    transition: all 0.2s;
+    cursor: pointer;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    &:hover {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.artist-item__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    padding-right: 16px;
+    flex: 1;
+    min-width: 0;
+    background: #e8e8e8;
+}
+
+.artist-item__image {
+    width: 240px;
+    height: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 0;
+}
+
+.artist-item__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.artist-item__name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.artist-item__arrow {
+    width: 24px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s;
+    flex-shrink: 0;
+
+    &:hover {
+        background: #e8e8e8;
+        border-radius: 50%;
+    }
+
+    img {
+        width: 7px;
+        height: 12px;
+    }
+}
+
+.artist-item__right {
+    height: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.artist-item__row {
+    display: flex;
+    align-items: center;
+    padding: 4px 20px;
+    background: #e8e8e8;
+    height: 100%;
+
+    &--alt {
+        background: #fff;
+    }
+}
+
+.artist-item__label {
+    font-size: 12px;
+    color: black;
+    font-weight: 400;
+    width: 240px;
+    flex-shrink: 0;
+}
+
+.artist-item__value {
+    font-size: 12px;
+    color: black;
+    font-weight: 400;
+    flex: 1;
+    text-align: left;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .artist-item {
+        flex-direction: column;
+    }
+
+    .artist-item__left {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .artist-item__image {
+        width: 100px;
+        height: 100px;
+        border-radius: 8px;
+    }
+
+    .artist-item__right {
+        width: 100%;
+    }
+
+    .artist-item__label {
+        width: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    .artist-item {
+        flex-direction: column;
+    }
+
+    .artist-item__left {
+        padding: 16px;
+    }
+
+    .artist-item__image {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+    }
+
+    .artist-item__label {
+        width: 120px;
+        font-size: 13px;
+    }
+
+    .artist-item__value {
+        font-size: 13px;
+    }
+
+    .artist-item__row {
+        padding: 6px 16px;
+    }
+}
+</style>
+

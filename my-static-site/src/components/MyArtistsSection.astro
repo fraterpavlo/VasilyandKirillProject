@@ -1,0 +1,211 @@
+---
+import ArtistItem from './ArtistItem.astro';
+
+interface Artist {
+  name: string;
+  image: string;
+  licensor: string;
+  contractNumber: string;
+  endDate: string;
+  term: string;
+  rate: string;
+  preorderTracks: number;
+  releasedTracks: number;
+}
+
+const artists: Artist[] = [
+  {
+    name: 'Дима Билан',
+    image: '/assets/images/release_cover.png',
+    licensor: 'Миржалипова Рухсора Алишеровна',
+    contractNumber: '№1 LAU -04/01/2023 №2 LSU -04/01/2023',
+    endDate: '4 января 2023г.',
+    term: '5 лет.',
+    rate: '50 / 50',
+    preorderTracks: 0,
+    releasedTracks: 5
+  },
+  {
+    name: 'Дима Билан',
+    image: '/assets/images/release_cover.png',
+    licensor: 'Миржалипова Рухсора Алишеровна',
+    contractNumber: '№1 LAU -04/01/2023 №2 LSU -04/01/2023',
+    endDate: '4 января 2023г.',
+    term: '5 лет.',
+    rate: '50 / 50',
+    preorderTracks: 0,
+    releasedTracks: 5
+  }
+];
+
+interface Props {
+  totalCount?: number;
+}
+
+const { totalCount = 2 } = Astro.props;
+---
+
+<section class="my-artists-section">
+    <div class="my-artists-section__header">
+        <div class="my-artists-section__title-wrapper">
+            <h2 class="my-artists-section__title">Мои артисты</h2>
+            <span class="my-artists-section__count">Всего {totalCount}</span>
+        </div>
+        <div class="my-artists-section__dropdown-wrapper">
+            <div class="my-artists-section__dropdown">
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" />
+                </svg>
+            </div>
+        </div>
+        <button class="my-artists-section__add-btn">
+            <div class="my-artists-section__add-btn-icon-wrapper">
+                <img src="/assets/icons/plus.png" alt="" class="my-artists-section__add-btn-icon">
+            </div>
+            <span>ДОБАВИТЬ АРТИСТА</span>
+        </button>
+    </div>
+
+    <div class="my-artists-section__content">
+        {artists.map(artist => (
+            <ArtistItem
+                image={artist.image}
+                name={artist.name}
+                licensor={artist.licensor}
+                contractNumber={artist.contractNumber}
+                endDate={artist.endDate}
+                term={artist.term}
+                rate={artist.rate}
+                preorderTracks={artist.preorderTracks}
+                releasedTracks={artist.releasedTracks}
+            />
+        ))}
+    </div>
+</section>
+
+<style lang="scss">
+.my-artists-section {
+    background: #fff;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.my-artists-section__header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.my-artists-section__title-wrapper {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.my-artists-section__title {
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.my-artists-section__count {
+    font-size: 12px;
+    font-weight: 400;
+    color: #65696e;
+    background-color: #dee4eb;
+    padding: 2px 24px;
+    border-radius: 12px;
+    margin-top: 3px;
+}
+
+.my-artists-section__dropdown-wrapper {
+    width: auto;
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.my-artists-section__dropdown {
+    margin-left: 100px;
+    padding: 10px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 40%;
+    height: 38px;
+    border: 1px solid rgba(168, 168, 168, 0.5);
+    border-radius: 30px;
+    color: #666;
+    transition: color 0.2s;
+    cursor: pointer;
+
+    &:hover {
+        color: #1a1a1a;
+    }
+}
+
+.my-artists-section__add-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 4px 26px 4px 4px;
+    background: #fff;
+    border-radius: 24px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+
+    &:hover {
+        background-color: #52a454;
+        color: #fff;
+    }
+
+    span {
+        @media (max-width: 768px) {
+            display: none;
+        }
+    }
+}
+
+.my-artists-section__add-btn-icon-wrapper {
+    border-radius: 50%;
+    padding: 10px;
+    background-color: #52a454;
+}
+
+.my-artists-section__add-btn-icon {
+    width: 12px;
+    height: 12px;
+    filter: brightness(0) invert(1);
+}
+
+.my-artists-section__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .my-artists-section__add-btn {
+        padding: 10px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .my-artists-section__title {
+        font-size: 16px;
+    }
+}
+</style>
+

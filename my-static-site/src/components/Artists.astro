@@ -1,0 +1,182 @@
+---
+import ArtistCard from './ArtistCard.astro';
+
+interface Artist {
+  name: string;
+  image: string;
+  tracks: number;
+  royalty: string;
+}
+
+const artists: Artist[] = [
+  { 
+    name: 'Дима Билан', 
+    image: '/assets/images/artist_avatar.png', 
+    tracks: 45, 
+    royalty: '70/30' 
+  },
+  { 
+    name: 'Тимати', 
+    image: '/assets/images/artist_avatar.png', 
+    tracks: 10, 
+    royalty: '70/30' 
+  },
+];
+
+interface Props {
+  totalCount?: number;
+}
+
+const { totalCount = 2 } = Astro.props;
+---
+
+<section class="artists">
+    <div class="artists__header">
+        <h2 class="artists__title">Мои артисты</h2>
+        <span class="artists__count">Всего {totalCount}</span>
+    </div>
+
+    <div class="artists-content">
+        <div class="artists__list">
+            {artists.map(artist => (
+                <ArtistCard 
+                    image={artist.image}
+                    name={artist.name}
+                    tracks={artist.tracks}
+                    royalty={artist.royalty}
+                />
+            ))}
+        </div>
+
+        <div class="artists__actions">
+            <button class="artists__view-all">
+                <img class="artists__view-all-btn" src="/assets/icons/burger lines.png" alt="">
+            </button>
+            <button class="artists__add">
+                <span>
+                    <img class="artists__add-btn" src="/assets/icons/plus.png" alt="add">
+                </span>
+                ДОБАВИТЬ
+            </button>
+        </div>
+    </div>
+</section>
+
+<style lang="scss">
+.artists {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-basis: 60%;
+}
+
+.artists__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.artists__title {
+    font-size: 22px;
+    font-weight: 400;
+    color: #1a1a1a;
+}
+
+.artists__count {
+    font-size: 12px;
+    color: #65696e;
+    background-color: #dee4eb;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.artists-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.artists__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.artists__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+}
+
+.artists__view-all {
+    width: 60px;
+    height: 26px;
+    border-radius: 50px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s;
+    color: #1a1a1a;
+
+    img {
+        width: 12px;
+        height: 8px;
+    }
+
+    &:hover {
+        background: #1a1a1a;
+        color: #fff;
+    }
+}
+
+.artists__add {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    right: 1px;
+    gap: 3px;
+    padding: 9px;
+    background: #e8e8e8;
+    color: #565158;
+    border-radius: 30px;
+    font-weight: 500;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+    transition: all 0.3s;
+
+    &:hover {
+        background: #1a1a1a;
+        color: #fff;
+        transform: translateY(-1px);
+    }
+}
+
+.artists__add-btn {
+    width: 7px;
+    height: 7px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .artists {
+        padding: 16px;
+        max-height: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .artists__title {
+        font-size: 16px;
+    }
+}
+</style>
+

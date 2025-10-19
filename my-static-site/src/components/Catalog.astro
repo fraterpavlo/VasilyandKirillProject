@@ -1,0 +1,140 @@
+---
+import TrackCard from './TrackCard.astro';
+
+interface Track {
+  title: string;
+  image: string;
+}
+
+const tracks: Track[] = [
+  { title: 'Любовь река', image: '/assets/icons/catalog.svg' },
+  { title: 'На берегу неба', image: '/assets/icons/catalog.svg' },
+  { title: 'На белых простынях', image: '/assets/icons/catalog.svg' },
+  { title: 'Где ты', image: '/assets/icons/catalog.svg' },
+  { title: 'На белых крыльях января', image: '/assets/icons/catalog.svg' },
+  { title: 'Держи', image: '/assets/icons/catalog.svg' },
+  { title: 'Это была любовь', image: '/assets/icons/catalog.svg' },
+  { title: 'Перезагрузка', image: '/assets/icons/catalog.svg' },
+  { title: 'Синий иней', image: '/assets/icons/catalog.svg' },
+  { title: 'Химия', image: '/assets/icons/catalog.svg' },
+  { title: 'Любовь река', image: '/assets/icons/catalog.svg' },
+  { title: 'На берегу неба', image: '/assets/icons/catalog.svg' },
+  { title: 'На белых простынях', image: '/assets/icons/catalog.svg' },
+  { title: 'Где ты', image: '/assets/icons/catalog.svg' },
+  { title: 'На белых крыльях января', image: '/assets/icons/catalog.svg' },
+  { title: 'Держи', image: '/assets/icons/catalog.svg' },
+  { title: 'Это была любовь', image: '/assets/icons/catalog.svg' },
+  { title: 'Перезагрузка', image: '/assets/icons/catalog.svg' },
+  { title: 'Синий иней', image: '/assets/icons/catalog.svg' },
+  { title: 'Химия', image: '/assets/icons/catalog.svg' },
+];
+
+interface Props {
+  totalCount?: number;
+}
+
+const { totalCount = 12 } = Astro.props;
+---
+
+<section class="catalog">
+    <div class="catalog__header">
+        <h2 class="catalog__title">Мой каталог</h2>
+        <span class="catalog__count">Всего {totalCount}</span>
+    </div>
+
+    <div class="catalog__list">
+        {tracks.map(track => (
+            <TrackCard image={track.image} title={track.title} />
+        ))}
+    </div>
+
+    <button class="catalog__more">
+        <img class="catalog__more-btn" src="/assets/icons/burger lines.png" alt="">
+    </button>
+</section>
+
+<style lang="scss">
+.catalog {
+    background: #fff;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.catalog__header {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.catalog__title {
+    font-size: 20px;
+    font-weight: 400;
+    color: #1a1a1a;
+}
+
+.catalog__count {
+    font-size: 12px;
+    font-weight: 400;
+    color: #65696e;
+    background-color: #dee4eb;
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+.catalog__list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #dcdcdc;
+        border-radius: 2px;
+
+        &:hover {
+            background: #c0c0c0;
+        }
+    }
+}
+
+.catalog__more {
+    width: 60px;
+    height: 26px;
+    border-radius: 50px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    transition: all 0.1s;
+    color: #1a1a1a;
+
+    &:hover {
+        background: #1a1a1a;
+        color: #fff;
+    }
+}
+
+.catalog__more-btn {
+    width: 12px;
+    height: 8px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .catalog__title {
+        font-size: 16px;
+    }
+}
+</style>
+

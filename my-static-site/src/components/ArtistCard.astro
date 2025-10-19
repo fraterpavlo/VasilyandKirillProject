@@ -1,0 +1,112 @@
+---
+interface Props {
+  image: string;
+  name: string;
+  tracks: number;
+  royalty: string;
+  alt?: string;
+}
+
+const { image, name, tracks, royalty, alt = name } = Astro.props;
+---
+
+<article class="artist-card">
+    <img src={image} alt={alt} class="artist-card__image">
+    <div class="artist-card__info">
+        <h3 class="artist-card__name">{name}</h3>
+        <p class="artist-card__tracks">Выпущенные треки: {tracks}</p>
+        <p class="artist-card__royalty">Ставка договора: {royalty}</p>
+    </div>
+    <button class="artist-card__arrow">
+        <img src="/assets/icons/arrow right.png" alt="">
+    </button>
+</article>
+
+<style lang="scss">
+.artist-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #e8e8e8;
+    transition: all 0.2s;
+    border-radius: 10px;
+
+    &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transform: translateY(-2px);
+    }
+}
+
+.artist-card__image {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.artist-card__info {
+    flex: 1;
+}
+
+.artist-card__name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.artist-card__tracks {
+    font-size: 14px;
+    color: #000;
+    margin-bottom: 2px;
+}
+
+.artist-card__royalty {
+    font-size: 14px;
+    color: #000;
+}
+
+.artist-card__arrow {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+
+    img {
+        width: 7px;
+        height: 12px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .artist-card {
+        padding: 12px;
+    }
+
+    .artist-card__image {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 480px) {
+    .artist-card__image {
+        width: 48px;
+        height: 48px;
+    }
+
+    .artist-card__name {
+        font-size: 14px;
+    }
+
+    .artist-card__tracks,
+    .artist-card__royalty {
+        font-size: 11px;
+    }
+}
+</style>
+
