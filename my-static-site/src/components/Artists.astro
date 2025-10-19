@@ -9,17 +9,17 @@ interface Artist {
 }
 
 const artists: Artist[] = [
-  { 
-    name: 'Дима Билан', 
-    image: '/assets/images/artist_avatar.png', 
-    tracks: 45, 
-    royalty: '70/30' 
+  {
+    name: 'Дима Билан',
+    image: '/assets/images/artist_avatar.png',
+    tracks: 45,
+    royalty: '70/30'
   },
-  { 
-    name: 'Тимати', 
-    image: '/assets/images/artist_avatar.png', 
-    tracks: 10, 
-    royalty: '70/30' 
+  {
+    name: 'Тимати',
+    image: '/assets/images/artist_avatar.png',
+    tracks: 10,
+    royalty: '70/30'
   },
 ];
 
@@ -39,7 +39,7 @@ const { totalCount = 2 } = Astro.props;
     <div class="artists-content">
         <div class="artists__list">
             {artists.map(artist => (
-                <ArtistCard 
+                <ArtistCard
                     image={artist.image}
                     name={artist.name}
                     tracks={artist.tracks}
@@ -50,11 +50,13 @@ const { totalCount = 2 } = Astro.props;
 
         <div class="artists__actions">
             <button class="artists__view-all">
-                <img class="artists__view-all-btn" src="/assets/icons/burger lines.png" alt="">
+                <!--<img class="artists__view-all-btn" src="/assets/icons/burger lines.png" alt="">-->
+                ☰
             </button>
             <button class="artists__add">
                 <span>
-                    <img class="artists__add-btn" src="/assets/icons/plus.png" alt="add">
+                    <!--<img class="artists__add-btn" src="/assets/icons/plus.png" alt="add">-->
+                    +
                 </span>
                 ДОБАВИТЬ
             </button>
@@ -125,6 +127,8 @@ const { totalCount = 2 } = Astro.props;
     justify-content: center;
     transition: all 0.1s;
     color: #1a1a1a;
+    font-weight: 700;
+    font-size: 17px;
 
     img {
         width: 12px;
@@ -153,10 +157,15 @@ const { totalCount = 2 } = Astro.props;
     letter-spacing: 0.3px;
     transition: all 0.3s;
 
+    & span {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
     &:hover {
         background: #1a1a1a;
         color: #fff;
-        transform: translateY(-1px);
+        /*transform: translateY(-1px);*/
     }
 }
 

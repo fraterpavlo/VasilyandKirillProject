@@ -231,10 +231,11 @@ const {
 @media (max-width: 1024px) {
     .sidebar {
         transform: translateX(-100%);
-        transition: transform 0.3s;
+        transition: transform 0.3s ease;
 
         &.is-open {
             transform: translateX(0);
+            box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
         }
     }
 }
@@ -245,4 +246,21 @@ const {
     }
 }
 </style>
+
+<script>
+// Закрытие меню при клике на ссылки навигации на мобильных устройствах
+document.addEventListener('DOMContentLoaded', () => {
+    const sidebar = document.querySelector('.sidebar');
+    const menuLinks = document.querySelectorAll('.menu__link');
+
+    menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 1024 && sidebar) {
+                sidebar.classList.remove('is-open');
+                document.body.classList.remove('sidebar-open');
+            }
+        });
+    });
+});
+</script>
 

@@ -143,6 +143,11 @@ const { hasNotification = true } = Astro.props;
     transition: all 0.2s;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
 
+    & img {
+        width: 18px;
+        height: 18px;
+    }
+
     &:hover {
         background: #e8e8e8;
         transform: translateY(-1px);
@@ -186,6 +191,7 @@ const { hasNotification = true } = Astro.props;
         flex-shrink: 0;
         height: 40px;
         justify-content: center;
+        padding: 0;
     }
 }
 
@@ -209,4 +215,36 @@ const { hasNotification = true } = Astro.props;
     }
 }
 </style>
+
+<script>
+// Обработчик клика по бургер-меню
+document.addEventListener('DOMContentLoaded', () => {
+    const burger = document.querySelector('.header__burger');
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+
+    if (burger && sidebar) {
+        burger.addEventListener('click', () => {
+            sidebar.classList.toggle('is-open');
+            document.body.classList.toggle('sidebar-open');
+        });
+    }
+
+    // Закрытие меню при клике на оверлей
+    if (overlay && sidebar) {
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('is-open');
+            document.body.classList.remove('sidebar-open');
+        });
+    }
+
+    // Закрытие меню при изменении размера окна
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) {
+            sidebar?.classList.remove('is-open');
+            document.body.classList.remove('sidebar-open');
+        }
+    });
+});
+</script>
 
