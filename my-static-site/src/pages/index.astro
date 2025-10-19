@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Catalog from '../components/Catalog.astro';
 import Release from '../components/Release.astro';
 import Artists from '../components/Artists.astro';
+import NewReleases from '../components/NewReleases.astro';
 ---
 
 <BaseLayout title="Главная - Headliner Music">
@@ -23,8 +24,8 @@ import Artists from '../components/Artists.astro';
                 duration="1:20"
             />
             <div class="third-column-wrapper">
+                <NewReleases />
                 <Artists totalCount={2} />
-                <section class="empty-section"></section>
             </div>
         </div>
     </main>
@@ -32,18 +33,10 @@ import Artists from '../components/Artists.astro';
 
 <style lang="scss">
 .third-column-wrapper {
-    flex-basis: 40%;
     display: flex;
+    flex-basis: 40%;
+    flex-grow: 1;
     flex-direction: column;
     gap: 20px;
-}
-
-.empty-section {
-    flex-basis: 40%;
-    width: 100%;
-    height: 100%;
-    background: #fff;
-    border-radius: 16px;
-    padding: 24px;
 }
 </style>

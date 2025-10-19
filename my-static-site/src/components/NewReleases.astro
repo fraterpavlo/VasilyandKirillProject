@@ -1,0 +1,128 @@
+---
+import ReleaseItem from './ReleaseItem.astro';
+
+interface Release {
+  title: string;
+  artist: string;
+  image: string;
+  startDate: string;
+  endDate: string;
+  status: 'moderation' | 'awaiting' | 'postponed';
+}
+
+const releases: Release[] = [
+  {
+    title: 'Держи',
+    artist: 'Тимати',
+    image: '/assets/icons/catalog.svg',
+    startDate: '13 октября 2025г.',
+    endDate: '28 октября 2025г.',
+    status: 'moderation'
+  },
+  {
+    title: 'Держи',
+    artist: 'Тимати',
+    image: '/assets/icons/catalog.svg',
+    startDate: '13 октября 2025г.',
+    endDate: '28 октября 2025г.',
+    status: 'awaiting'
+  },
+  {
+    title: 'Это была любовь',
+    artist: 'Тимати',
+    image: '/assets/icons/catalog.svg',
+    startDate: '13 октября 2025г.',
+    endDate: '28 октября 2025г.',
+    status: 'postponed'
+  }
+];
+---
+
+<section class="new-releases">
+    <div class="new-releases__header">
+        <h2 class="new-releases__title">Новые релизы</h2>
+    </div>
+
+    <div class="new-releases__list">
+        {releases.map(release => (
+            <ReleaseItem
+                image={release.image}
+                title={release.title}
+                artist={release.artist}
+                startDate={release.startDate}
+                endDate={release.endDate}
+                status={release.status}
+            />
+        ))}
+    </div>
+
+    <button class="new-releases__more">
+        <!--<img class="new-releases__more-btn" src="/assets/icons/burger lines.png" alt="">-->
+        ☰
+    </button>
+</section>
+
+<style lang="scss">
+.new-releases {
+    background: #fff;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.new-releases__header {
+    display: flex;
+    padding: 24px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.new-releases__title {
+    font-size: 22px;
+    font-weight: 400;
+    color: #1a1a1a;
+}
+
+.new-releases__list {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    overflow: hidden;
+    border: 1px solid #e8e8e8;
+    margin-bottom: 20px;
+}
+
+.new-releases__more {
+    width: 60px;
+    height: 26px;
+    border-radius: 50px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    transition: all 0.1s;
+    color: #1a1a1a;
+    font-weight: 700;
+    font-size: 17px;
+
+    &:hover {
+        background: #1a1a1a;
+        color: #fff;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .new-releases {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .new-releases__title {
+        font-size: 16px;
+    }
+}
+</style>
+

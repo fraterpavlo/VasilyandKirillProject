@@ -61,6 +61,7 @@ const { hasNotification = true } = Astro.props;
 
 .header__actions {
     display: flex;
+    flex-grow: 1;
     align-items: center;
     justify-content: space-between;
     gap: 100px;
@@ -167,6 +168,11 @@ const { hasNotification = true } = Astro.props;
 
 /* Responsive */
 @media (max-width: 1024px) {
+    .header {
+        display: flex;
+        gap: 20px;
+    }
+
     .header__burger {
         display: block;
     }

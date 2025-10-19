@@ -1,0 +1,190 @@
+---
+interface Props {
+  image: string;
+  title: string;
+  artist: string;
+  startDate: string;
+  endDate: string;
+  status: 'moderation' | 'awaiting' | 'postponed';
+  alt?: string;
+}
+
+const { image, title, artist, startDate, endDate, status, alt = title } = Astro.props;
+
+const statusConfig = {
+  moderation: { text: 'На модерации', class: 'status--moderation' },
+  awaiting: { text: 'Ожидает релиза', class: 'status--awaiting' },
+  postponed: { text: 'Отложен ⚠️', class: 'status--postponed' }
+};
+
+const currentStatus = statusConfig[status];
+---
+
+<article class="release-item">
+    <div class="release-item__title-wrapper">
+        <img src={image} alt={alt} class="release-item__image">
+        <div class="release-item__info">
+            <h3 class="release-item__title">{title}</h3>
+            <p class="release-item__artist">{artist}</p>
+        </div>
+    </div>
+    <div class="release-item__dates">
+        <span class="release-item__date">{startDate}</span>
+        <span class="release-item__date release-item__date--end">{endDate}</span>
+    </div>
+    <div class={`release-item__status ${currentStatus.class}`}>
+        <span>
+            {currentStatus.text}
+        </span>
+    </div>
+</article>
+
+<style lang="scss">
+.release-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: #fff;
+    transition: all 0.2s;
+
+    &:not(:last-child) {
+        border-bottom: 1px solid #e8e8e8;
+    }
+
+    &:hover {
+        cursor: pointer;
+        background: #f9f9f9;
+    }
+}
+
+.release-item__title-wrapper {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-basis: 250px;
+    max-width: 250px;
+}
+
+.release-item__image {
+    width: 48px;
+    height: 48px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.release-item__info {
+
+}
+
+.release-item__title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+}
+
+.release-item__artist {
+    font-size: 14px;
+    font-weight: 700;
+    /*color: #666;*/
+}
+
+.release-item__dates {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-right: 12px;
+}
+
+.release-item__date {
+    font-size: 12px;
+    font-weight: 500;
+    color: #1a1a1a;
+    white-space: nowrap;
+
+    &--end {
+        color: #FF3B30;
+    }
+}
+
+.release-item__status {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    /*flex-grow: 0;*/
+    flex-shrink: 0;
+    flex-basis: 100px;
+
+    & span {
+        font-size: 11px;
+        font-weight: 500;
+        padding: 3px 5px;
+        border-radius: 6px;
+        white-space: nowrap;
+    }
+
+    &.status--moderation span {
+        background: #FFE5E5;
+        color: #D32F2F;
+    }
+
+    &.status--awaiting span {
+        background: #E8F5E9;
+        color: #2E7D32;
+    }
+
+    &.status--postponed span {
+        background: #FFF3E0;
+        color: #F57C00;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .release-item {
+        padding: 10px 16px;
+        flex-wrap: wrap;
+    }
+
+    .release-item__dates {
+        order: 4;
+        margin-top: 8px;
+        flex-direction: row;
+        gap: 8px;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .release-item__status {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .release-item__image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .release-item__title {
+        font-size: 13px;
+    }
+
+    .release-item__artist {
+        font-size: 11px;
+    }
+
+    .release-item__date {
+        font-size: 10px;
+    }
+
+    .release-item__status {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+}
+</style>
+

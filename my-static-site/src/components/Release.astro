@@ -70,6 +70,7 @@ const {
 <style lang="scss">
 .release {
     flex-basis: 30%;
+    flex-grow: 1;
     background: #fff;
     border-radius: 16px;
     display: flex;
@@ -112,6 +113,7 @@ const {
 .release__cover {
     width: 100%;
     overflow: hidden;
+    min-height: 433px;
 }
 
 .release__player {
@@ -162,6 +164,7 @@ const {
     display: flex;
     flex-direction: column;
     align-items: center;
+    color: black;
 
     span {
         font-size: 12px;
@@ -252,21 +255,21 @@ const {
 /* Responsive */
 @media (max-width: 1200px) {
     .release {
-        grid-column: 1 / -1;
+        padding: 16px;
+        max-height: none;
     }
 
     .release__card {
-        flex-direction: row;
-        gap: 24px;
+        flex-direction: column;
+        padding: 16px;
     }
 
     .release__cover {
-        max-width: 240px;
-        margin-bottom: 0;
+        max-width: 100%;
     }
 
     .release__track-title {
-        text-align: left;
+        text-align: center;
     }
 }
 

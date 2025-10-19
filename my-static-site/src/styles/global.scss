@@ -81,12 +81,15 @@ img {
    =================================== */
 .content {
     padding: 32px;
-    //display: grid;
-    //grid-template-columns: 1fr 1fr 1.3fr;
     gap: 20px;
     display: flex;
     align-items: flex-start;
 
+    @media (max-width: 1500px) {
+        & {
+            flex-wrap: wrap;
+        }
+    }
 }
 
 /* ===================================

@@ -57,11 +57,13 @@ const { totalCount = 12 } = Astro.props;
 <style lang="scss">
 .catalog {
     flex-basis: 30%;
+    flex-grow: 1;
     background: #fff;
     border-radius: 16px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    min-width: 350px;
 }
 
 .catalog__header {
