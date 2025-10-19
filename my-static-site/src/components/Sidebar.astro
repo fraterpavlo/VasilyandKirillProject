@@ -6,14 +6,14 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { icon: '/assets/icons/main page.svg', text: 'Главная', href: '/' },
-  { icon: '/assets/icons/wallet.svg', text: 'Отчет по роялти', href: '#' },
-  { icon: '/assets/icons/account.svg', text: 'Личные данные', href: '#' },
-  { icon: '/assets/icons/satr.svg', text: 'Мои артисты', href: '/my-artists' },
-  { icon: '/assets/icons/catalog.svg', text: 'Мой каталог', href: '#' },
-  { icon: '/assets/icons/alboms.svg', text: 'Мои альбомы', href: '#' },
-  { icon: '/assets/icons/statistics.svg', text: 'Статистика', href: '#' },
-  { icon: '/assets/icons/settings.svg', text: 'Инструменты', href: '#' },
+  { icon: './assets/icons/main page.svg', text: 'Главная', href: './index.html' },
+  { icon: './assets/icons/wallet.svg', text: 'Отчет по роялти', href: '#' },
+  { icon: './assets/icons/account.svg', text: 'Личные данные', href: '#' },
+  { icon: './assets/icons/satr.svg', text: 'Мои артисты', href: './my-artists.html' },
+  { icon: './assets/icons/catalog.svg', text: 'Мой каталог', href: '#' },
+  { icon: './assets/icons/alboms.svg', text: 'Мои альбомы', href: '#' },
+  { icon: './assets/icons/statistics.svg', text: 'Статистика', href: '#' },
+  { icon: './assets/icons/settings.svg', text: 'Инструменты', href: '#' },
 ];
 
 interface Props {
@@ -25,7 +25,7 @@ interface Props {
 const {
   userName = 'Дима Билан',
   userRole = 'Лицензиар',
-  userAvatar = '/assets/images/licenziar.png'
+  userAvatar = './assets/images/licenziar.png'
 } = Astro.props;
 ---
 
@@ -55,7 +55,7 @@ const {
                         </div>
                         <span class="menu__text">{item.text}</span>
                         <div class="menu-link__arrow-wrapper">
-                            <img src="/assets/icons/arrow right.png" alt="" class="menu-link__arrow">
+                            <img src="./assets/icons/arrow right.png" alt="" class="menu-link__arrow">
                         </div>
                     </a>
                 </li>
@@ -65,7 +65,7 @@ const {
 
     <div class="sidebar__footer">
         <div class="sidebar__footer-logo-wrapper">
-            <img class="sidebar__footer-logo" src="/assets/icons/logo.png" alt="Logo">
+            <img class="sidebar__footer-logo" src="./assets/icons/logo.png" alt="Logo">
         </div>
         <p class="sidebar__copyright">© Headliner Music</p>
     </div>

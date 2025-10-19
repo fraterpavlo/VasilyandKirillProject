@@ -16,7 +16,7 @@ interface Artist {
 const artists: Artist[] = [
   {
     name: 'Дима Билан',
-    image: '/assets/images/release_cover.png',
+    image: './assets/images/release_cover.png',
     licensor: 'Миржалипова Рухсора Алишеровна',
     contractNumber: '№1 LAU -04/01/2023 №2 LSU -04/01/2023',
     endDate: '4 января 2023г.',
@@ -27,7 +27,7 @@ const artists: Artist[] = [
   },
   {
     name: 'Дима Билан',
-    image: '/assets/images/release_cover.png',
+    image: './assets/images/release_cover.png',
     licensor: 'Миржалипова Рухсора Алишеровна',
     contractNumber: '№1 LAU -04/01/2023 №2 LSU -04/01/2023',
     endDate: '4 января 2023г.',
@@ -60,7 +60,7 @@ const { totalCount = 2 } = Astro.props;
                         placeholder="Поиск артиста..."
                     />
                     <button class="my-artists-section__search-btn" aria-label="Поиск">
-                        <img src="/assets/icons/lupa.svg" alt="Поиск" class="my-artists-section__search-icon">
+                        <img src="./assets/icons/lupa.svg" alt="Поиск" class="my-artists-section__search-icon">
                     </button>
                 </div>
             </div>
@@ -68,7 +68,7 @@ const { totalCount = 2 } = Astro.props;
         <div class="header__right-part">
             <button class="my-artists-section__add-btn">
                 <div class="my-artists-section__add-btn-icon-wrapper">
-                    <img src="/assets/icons/plus.png" alt="" class="my-artists-section__add-btn-icon">
+                    <img src="./assets/icons/plus.png" alt="" class="my-artists-section__add-btn-icon">
                 </div>
                 <span>ДОБАВИТЬ АРТИСТА</span>
             </button>

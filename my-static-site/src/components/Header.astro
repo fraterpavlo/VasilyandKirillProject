@@ -8,31 +8,31 @@ const { hasNotification = true } = Astro.props;
 
 <header class="header">
     <button class="header__burger" aria-label="Открыть меню">
-        <img src="/assets/icons/burger lines.png" alt="">
+        <img src="./assets/icons/burger lines.png" alt="">
     </button>
 
     <div class="header__actions">
         <div class="header__left-btns-wrapper">
             <button class="header__icon-btn" aria-label="Уведомления">
-                <img src="/assets/icons/ring.svg" alt="">
+                <img src="./assets/icons/ring.svg" alt="">
                 {hasNotification && <span class="notification-dot"></span>}
             </button>
             <button class="header__icon-btn" aria-label="Сообщения">
-                <img src="/assets/icons/message.svg" alt="">
+                <img src="./assets/icons/message.svg" alt="">
             </button>
         </div>
 
         <div class="header__right-btns-wrapper">
             <button class="header__add-release">
                 <div class="header__add-release-icon-wrapper">
-                    <img src="/assets/icons/add release.png" alt="" class="header__add-release-icon">
+                    <img src="./assets/icons/add release.png" alt="" class="header__add-release-icon">
                 </div>
                 <span>ДОБАВИТЬ РЕЛИЗ</span>
             </button>
 
             <button class="header__guide">
                 <div class="header__guide-icon-wrapper">
-                    <img src="/assets/icons/book.svg" alt="" class="header__guide-icon">
+                    <img src="./assets/icons/book.svg" alt="" class="header__guide-icon">
                 </div>
                 <span>ГАЙД</span>
             </button>

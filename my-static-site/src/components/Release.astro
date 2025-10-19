@@ -10,10 +10,10 @@ interface Props {
 }
 
 const {
-  coverImage = '/assets/images/release_cover.png',
+  coverImage = './assets/images/release_cover.png',
   trackTitle = 'Это Была любовь',
   artistName = 'Дима Билан',
-  artistAvatar = '/assets/images/licenziar.png',
+  artistAvatar = './assets/images/licenziar.png',
   date = '12 / 09 / 2025',
   currentTime = '0:37',
   duration = '1:20'
@@ -43,7 +43,7 @@ const {
                 <span><span class="player-current-time">{currentTime} |</span> {duration}</span>
                 <div class="controls">
                     <button class="control-btn">
-                        <img src="/assets/icons/prev_btn.png" alt="previous">
+                        <img src="./assets/icons/prev_btn.png" alt="previous">
                     </button>
                     <button class="release__play" aria-label="Пауза">
                         <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
@@ -52,7 +52,7 @@ const {
                         </svg>
                     </button>
                     <button class="control-btn">
-                        <img src="/assets/icons/next_btn.png" alt="next">
+                        <img src="./assets/icons/next_btn.png" alt="next">
                     </button>
                 </div>
             </div>
@@ -61,7 +61,7 @@ const {
         <div class="release__footer">
             <span class="release__label">UPC</span>
             <button class="release__share" aria-label="Поделиться">
-                <img class="release__share-icon" src="/assets/icons/copy_icon.png" alt="copy">
+                <img class="release__share-icon" src="./assets/icons/copy_icon.png" alt="copy">
             </button>
         </div>
     </div>
