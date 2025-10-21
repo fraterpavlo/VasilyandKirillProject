@@ -151,7 +151,7 @@ const { totalCount = 2 } = Astro.props;
     align-items: center;
     right: 1px;
     gap: 3px;
-    padding: 4px 5px;
+    padding: 4px 10px 5px;
     background: #e8e8e8;
     color: #565158;
     border-radius: 30px;
@@ -159,10 +159,13 @@ const { totalCount = 2 } = Astro.props;
     font-size: 9px;
     letter-spacing: 0.3px;
     transition: all 0.3s;
+    text-align: center;
 
     & span {
-        font-size: 17px;
-        font-weight: 700;
+        text-align: center;
+        padding-top: 1px;
+        font-size: 15px;
+        font-weight: 400;
     }
 
     &:hover {
