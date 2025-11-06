@@ -14,11 +14,11 @@ const { image, title, alt = title } = Astro.props;
         <h3 class="track-card__title">{title}</h3>
     </div>
     <button class="track-card__arrow">
-        <img src="./assets/icons/arrow right.png" alt="">
+        <img src="./assets/icons/arrow_right.png" alt="">
     </button>
 </article>
 
-<style lang="scss">
+<style is:global lang="scss">
 .track-card {
     display: flex;
     align-items: center;

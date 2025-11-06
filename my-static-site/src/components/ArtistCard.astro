@@ -18,11 +18,11 @@ const { image, name, tracks, royalty, alt = name } = Astro.props;
         <p class="artist-card__royalty">Ставка договора: {royalty}</p>
     </div>
     <button class="artist-card__arrow">
-        <img src="./assets/icons/arrow right.png" alt="">
+        <img src="./assets/icons/arrow_right.png" alt="">
     </button>
 </article>
 
-<style lang="scss">
+<style is:global lang="scss">
 .artist-card {
     display: flex;
     align-items: center;

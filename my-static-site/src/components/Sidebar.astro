@@ -6,7 +6,7 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { icon: './assets/icons/main page.svg', text: 'Главная', href: './index.html' },
+  { icon: './assets/icons/main_page.svg', text: 'Главная', href: './index.html' },
   { icon: './assets/icons/wallet.svg', text: 'Отчет по роялти', href: '#' },
   { icon: './assets/icons/account.svg', text: 'Личные данные', href: '#' },
   { icon: './assets/icons/satr.svg', text: 'Мои артисты', href: './my-artists.html' },
@@ -55,7 +55,7 @@ const {
                         </div>
                         <span class="menu__text">{item.text}</span>
                         <div class="menu-link__arrow-wrapper">
-                            <img src="./assets/icons/arrow right.png" alt="" class="menu-link__arrow">
+                            <img src="./assets/icons/arrow_right.png" alt="" class="menu-link__arrow">
                         </div>
                     </a>
                 </li>
@@ -71,7 +71,7 @@ const {
     </div>
 </aside>
 
-<style lang="scss">
+<style is:global lang="scss">
 .sidebar {
     width: 240px;
     background: #f5f5f5;

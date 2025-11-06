@@ -8,7 +8,7 @@ const { hasNotification = true } = Astro.props;
 
 <header class="header">
     <button class="header__burger" aria-label="Открыть меню">
-        <img src="./assets/icons/burger lines.png" alt="">
+        <img src="./assets/icons/burger_lines.png" alt="">
     </button>
 
     <div class="header__actions">
@@ -25,7 +25,7 @@ const { hasNotification = true } = Astro.props;
         <div class="header__right-btns-wrapper">
             <button class="header__add-release">
                 <div class="header__add-release-icon-wrapper">
-                    <img src="./assets/icons/add release.png" alt="" class="header__add-release-icon">
+                    <img src="./assets/icons/add_release.png" alt="" class="header__add-release-icon">
                 </div>
                 <span>ДОБАВИТЬ РЕЛИЗ</span>
             </button>
@@ -40,7 +40,7 @@ const { hasNotification = true } = Astro.props;
     </div>
 </header>
 
-<style lang="scss">
+<style is:global lang="scss">
 .header {
     padding: 12px 32px;
     position: sticky;
